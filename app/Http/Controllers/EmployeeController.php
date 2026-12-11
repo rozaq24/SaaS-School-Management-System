@@ -46,7 +46,7 @@ class EmployeeController extends Controller
             'filters' => $request->only(['search', 'school_id', 'branch_id', 'type', 'employment_status']),
             'schools' => OptionLists::schools($user),
             'branches' => OptionLists::branches($user),
-            'types' => ['teacher', 'staff', 'general'],
+            'types' => \App\Models\SystemSetting::current()->employee_types ?: ['teacher', 'staff', 'general'],
             'employmentStatuses' => ['permanent', 'contract', 'part_time', 'intern'],
             'counts' => [
                 'total' => Employee::query()->visibleTo($user)->count(),
@@ -73,7 +73,7 @@ class EmployeeController extends Controller
         unset($data['photo'], $data['remove_photo']);
         $employee = Employee::create([...$data, 'photo_path' => $photo]);
 
-        return redirect()->route('employees.show', $employee)->with('success', $employee->full_name.' was added to the employee database.');
+        return redirect()->route('employees.show', $employee)->with('success', $employee->full_name.' ditambahkan ke data pegawai.');
     }
 
     public function show(Request $request, Employee $employee): Response
@@ -134,7 +134,7 @@ class EmployeeController extends Controller
         unset($data['photo'], $data['remove_photo']);
         $employee->update($data);
 
-        return redirect()->route('employees.show', $employee)->with('success', $employee->full_name.' was updated.');
+        return redirect()->route('employees.show', $employee)->with('success', $employee->full_name.' sudah diperbarui.');
     }
 
     public function destroy(Request $request, Employee $employee): RedirectResponse
@@ -144,7 +144,7 @@ class EmployeeController extends Controller
         $name = $employee->full_name;
         $employee->delete();
 
-        return redirect()->route('employees.index')->with('success', $name.' was removed from the employee database.');
+        return redirect()->route('employees.index')->with('success', $name.' dihapus dari data pegawai.');
     }
 
     protected function formOptions(Request $request): array
@@ -154,7 +154,7 @@ class EmployeeController extends Controller
         return [
             'schools' => OptionLists::schools($user),
             'branches' => OptionLists::branches($user),
-            'types' => ['teacher', 'staff', 'general'],
+            'types' => \App\Models\SystemSetting::current()->employee_types ?: ['teacher', 'staff', 'general'],
             'employmentStatuses' => ['permanent', 'contract', 'part_time', 'intern'],
         ];
     }

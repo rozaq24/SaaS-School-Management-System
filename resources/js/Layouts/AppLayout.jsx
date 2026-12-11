@@ -22,13 +22,11 @@ import {
     Pill,
     Plug,
     Route as RouteIcon,
-    ScanLine,
-    Settings2,
+    Settings,
     ShieldCheck,
     Stethoscope,
     Tags,
     Target,
-    Upload,
     Users,
     UsersRound,
     UtensilsCrossed,
@@ -39,43 +37,36 @@ import { cx, initials } from '../lib/format';
 
 const NAV = [
     {
-        label: 'Overview',
+        label: 'Ringkasan',
         items: [
-            { label: 'Dashboard', href: '/', icon: LayoutDashboard, permission: 'dashboard.view', exact: true },
+            { label: 'Dasbor', href: '/', icon: LayoutDashboard, permission: 'dashboard.view', exact: true },
         ],
     },
     {
-        label: 'Core database',
+        label: 'Data inti',
         items: [
-            { label: 'Students', href: '/students', icon: GraduationCap, permission: 'students.view' },
-            { label: 'Employees', href: '/employees', icon: UsersRound, permission: 'employees.view' },
-            { label: 'Schools & branches', href: '/schools', icon: Building2, permission: 'schools.manage' },
-            { label: 'Login accounts', href: '/access/users', icon: ShieldCheck, permission: 'users.manage' },
-            { label: 'Roles & permissions', href: '/access/roles', icon: KeyRound, permission: 'users.manage' },
+            { label: 'Siswa', href: '/students', icon: GraduationCap, permission: 'students.view' },
+            { label: 'Pegawai', href: '/employees', icon: UsersRound, permission: 'employees.view' },
+            { label: 'Sekolah & cabang', href: '/schools', icon: Building2, permission: 'schools.manage' },
+            { label: 'Akun masuk', href: '/access/users', icon: ShieldCheck, permission: 'users.manage' },
+            { label: 'Peran & hak akses', href: '/access/roles', icon: KeyRound, permission: 'users.manage' },
         ],
     },
     {
-        label: 'Operations',
+        label: 'Operasional',
         items: [
-            { label: 'Assets', href: '/assets', icon: Boxes, permission: 'assets.view' },
-            { label: 'Fleet', href: '/transport/vehicles', icon: Bus, permission: 'transport.view' },
-            { label: 'Routes', href: '/transport/routes', icon: RouteIcon, permission: 'transport.view' },
-            { label: 'Passengers', href: '/transport/passengers', icon: Users, permission: 'transport.view' },
-            { label: 'Passenger logs', href: '/transport/logs', icon: ClipboardList, permission: 'transport.view' },
-            { label: 'Library books', href: '/library/books', icon: BookOpen, permission: 'library.view' },
-            { label: 'Scan & lookup', href: '/library/scan', icon: ScanLine, permission: 'library.view' },
-            { label: 'Import books', href: '/library/import', icon: Upload, permission: 'library.manage' },
-            { label: 'Library members', href: '/library/members', icon: Contact, permission: 'library.view' },
-            { label: 'Loans', href: '/library/loans', icon: BookMarked, permission: 'library.view' },
-            { label: 'Circulation tasks', href: '/library/tasks', icon: ClipboardCheck, permission: 'library.view' },
-            { label: 'Loan policy', href: '/library/policy', icon: Settings2, permission: 'library.view' },
-            { label: 'Book categories', href: '/library/categories', icon: Tags, permission: 'library.view' },
-            { label: 'Clinic visits', href: '/clinic/visits', icon: Stethoscope, permission: 'clinic.view' },
-            { label: 'Medical records', href: '/clinic/records', icon: HeartPulse, permission: 'clinic.view' },
-            { label: 'Medicines', href: '/clinic/medicines', icon: Pill, permission: 'clinic.view' },
-            { label: 'Cafeteria menus', href: '/cafeteria/menus', icon: UtensilsCrossed, permission: 'cafeteria.view' },
-            { label: 'Kitchen inventory', href: '/cafeteria/inventory', icon: Package, permission: 'cafeteria.view' },
-            { label: 'Meal logs', href: '/cafeteria/meal-logs', icon: ClipboardCheck, permission: 'cafeteria.view' },
+            { label: 'Aset', href: '/assets', icon: Boxes, permission: 'assets.view' },
+            { label: 'Kendaraan', href: '/transport/vehicles', icon: Bus, permission: 'transport.view' },
+            { label: 'Buku perpustakaan', href: '/library/books', icon: BookOpen, permission: 'library.view' },
+            { label: 'Anggota perpustakaan', href: '/library/members', icon: Contact, permission: 'library.view' },
+            { label: 'Pinjaman', href: '/library/loans', icon: BookMarked, permission: 'library.view' },
+            { label: 'Kategori buku', href: '/library/categories', icon: Tags, permission: 'library.view' },
+            { label: 'Kunjungan klinik', href: '/clinic/visits', icon: Stethoscope, permission: 'clinic.view' },
+            { label: 'Rekam medis', href: '/clinic/records', icon: HeartPulse, permission: 'clinic.view' },
+            { label: 'Obat', href: '/clinic/medicines', icon: Pill, permission: 'clinic.view' },
+            { label: 'Menu kafetaria', href: '/cafeteria/menus', icon: UtensilsCrossed, permission: 'cafeteria.view' },
+            { label: 'Stok dapur', href: '/cafeteria/inventory', icon: Package, permission: 'cafeteria.view' },
+            { label: 'Catatan makan', href: '/cafeteria/meal-logs', icon: ClipboardCheck, permission: 'cafeteria.view' },
         ],
     },
     {
@@ -90,17 +81,18 @@ const NAV = [
         ],
     },
     {
-        label: 'Insights',
+        label: 'Laporan & integrasi',
         items: [
-            { label: 'Reports', href: '/reports', icon: BarChart3, permission: 'reports.view' },
-            { label: 'Integration', href: '/settings/integration', icon: Plug, permission: 'integrations.view' },
+            { label: 'Laporan', href: '/reports', icon: BarChart3, permission: 'reports.view' },
+            { label: 'Integrasi', href: '/settings/integration', icon: Plug, permission: 'integrations.view' },
+            { label: 'Pengaturan sistem', href: '/settings/system', icon: Settings, permission: 'users.manage' },
         ],
     },
 ];
 
 export default function AppLayout({ title, children }) {
     const page = usePage();
-    const { auth, flash, appName } = page.props;
+    const { auth, flash, appName, systemSettings } = page.props;
     const user = auth?.user;
     const currentUrl = page.url.split('?')[0];
 
@@ -141,9 +133,13 @@ export default function AppLayout({ title, children }) {
     const sidebar = (
         <div className="flex h-full flex-col">
             <div className="flex items-center gap-3 px-5 py-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
-                    <GraduationCap className="h-5 w-5" />
-                </span>
+                {systemSettings?.logo_url ? (
+                    <img src={systemSettings.logo_url} alt="Logo" className="h-9 w-9 rounded-lg object-cover" />
+                ) : (
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+                        <GraduationCap className="h-5 w-5" />
+                    </span>
+                )}
                 <div className="min-w-0">
                     <p className="truncate text-sm font-semibold tracking-tight text-slate-900">{appName ?? 'SiswaHub'}</p>
                     <p className="truncate text-xs text-slate-500">Basis data sekolah</p>
@@ -296,7 +292,7 @@ export default function AppLayout({ title, children }) {
 
                 <footer className="border-t border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
                     <p className="text-center text-xs text-slate-400">
-                        {appName ?? 'SiswaHub'} · Basis data siswa, pegawai, dan operasional sekolah
+                        {appName ?? 'SiswaHub'}{systemSettings?.academic_year ? ` · Tahun ajaran ${systemSettings.academic_year}` : ''} · Basis data siswa, pegawai, dan operasional sekolah
                     </p>
                 </footer>
             </div>
